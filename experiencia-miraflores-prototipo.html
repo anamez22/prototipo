@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiencia Miraflores | Agroturismo Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --tierra: #6B4C2A;
+      --tierra-light: #A0714A;
+      --musgo: #4A5E3A;
+      --musgo-light: #6B8C56;
+      --crema: #F5F0E8;
+      --crema-dark: #E8DFD0;
+      --hoja: #8FAE6B;
+      --madera: #C4985A;
+      --madera-light: #DDB978;
+      --texto: #2C1F0E;
+      --texto-suave: #5C4A32;
+    }
+    body { font-family: 'Lora', Georgia, serif; background: var(--crema); color: var(--texto); line-height: 1.7; }
+
+    /* NAVBAR */
+    nav { background: var(--tierra); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-family: 'Playfair Display', serif; color: var(--crema); font-size: 16px; font-weight: 600; }
+    .nav-logo span { color: var(--madera-light); font-style: italic; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--crema-dark); text-decoration: none; font-size: 13px; font-family: 'Lora', serif; }
+    .nav-cta { background: var(--madera); color: var(--crema) !important; padding: 6px 16px; border-radius: 2px; font-size: 12px !important; letter-spacing: 0.8px !important; text-transform: uppercase; }
+
+    /* HERO */
+    .hero { background: linear-gradient(160deg, #2C1F0E 0%, #4A3520 40%, #3A5A2A 100%); min-height: 520px; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+    .hero-content { padding: 64px 48px 64px 40px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-badge { display: inline-block; background: rgba(196,152,90,0.25); border: 1px solid rgba(196,152,90,0.5); color: var(--madera-light); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 20px; width: fit-content; font-family: 'Lora', serif; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 600; color: #F5F0E8; line-height: 1.15; margin-bottom: 8px; }
+    .hero-title em { color: var(--madera-light); font-style: italic; display: block; }
+    .hero-subtitle { font-size: 14px; color: rgba(245,240,232,0.65); margin-bottom: 32px; }
+    .hero-desc { font-size: 15px; color: rgba(245,240,232,0.8); margin-bottom: 36px; max-width: 360px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn-primary { background: var(--madera); color: var(--crema); border: none; padding: 12px 28px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-family: 'Lora', serif; border-radius: 2px; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--crema); border: 1px solid rgba(245,240,232,0.4); padding: 12px 24px; font-size: 13px; font-family: 'Lora', serif; border-radius: 2px; cursor: pointer; }
+    .hero-visual { display: flex; align-items: stretch; padding: 32px 40px 32px 0; }
+    .hero-cards-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; justify-content: center; }
+    .hero-card { background: rgba(245,240,232,0.1); border: 1px solid rgba(245,240,232,0.15); border-radius: 6px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+    .hero-card-icon { width: 40px; height: 40px; background: rgba(196,152,90,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 22px; }
+    .hero-card-text strong { display: block; color: #F5F0E8; font-size: 14px; font-weight: 500; font-family: 'Playfair Display', serif; }
+    .hero-card-text span { font-size: 12px; color: rgba(245,240,232,0.55); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(245,240,232,0.15); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: var(--madera-light); display: block; }
+    .stat-label { font-size: 11px; color: rgba(245,240,232,0.5); letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* SECCIÓN TAGS */
+    .section-tag { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--musgo); font-family: 'Lora', serif; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--musgo); display: inline-block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 600; color: var(--tierra); line-height: 1.2; }
+    .section-title em { color: var(--musgo); font-style: italic; }
+    .section-desc { font-size: 15px; color: var(--texto-suave); margin-top: 12px; max-width: 480px; line-height: 1.75; }
+
+    /* EXPERIENCIAS */
+    .section-experiencias { padding: 72px 40px; background: var(--crema); }
+    .section-header { margin-bottom: 48px; }
+    .experiencias-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .exp-card { background: #fff; border-radius: 4px; overflow: hidden; border: 1px solid var(--crema-dark); }
+    .exp-card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; }
+    .exp-card-img.cafe { background: linear-gradient(135deg, #5C3D1E, #8B5E3C); }
+    .exp-card-img.naturaleza { background: linear-gradient(135deg, #2E4A1E, #4A7830); }
+    .exp-card-img.gastronomia { background: linear-gradient(135deg, #7A4A1A, #B07840); }
+    .exp-img-label { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.35); color: rgba(255,255,255,0.9); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; font-family: 'Lora', serif; }
+    .exp-card-body { padding: 20px; }
+    .exp-card-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--tierra); font-weight: 600; margin-bottom: 8px; }
+    .exp-card-desc { font-size: 13px; color: var(--texto-suave); line-height: 1.65; margin-bottom: 16px; }
+    .exp-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--crema-dark); }
+    .exp-duracion { font-size: 12px; color: var(--musgo); }
+    .exp-link { font-size: 12px; color: var(--madera); text-decoration: none; }
+
+    /* GALERÍA */
+    .section-galeria { padding: 72px 40px; background: var(--tierra); }
+    .section-galeria .section-tag { color: var(--madera-light); }
+    .section-galeria .section-tag::before { background: var(--madera-light); }
+    .section-galeria .section-title { color: var(--crema); }
+    .section-galeria .section-title em { color: var(--madera-light); }
+    .galeria-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 180px; gap: 8px; margin-top: 36px; }
+    .gal-item { border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 36px; position: relative; }
+    .gal-item:first-child { grid-row: span 2; }
+    .gal-1 { background: linear-gradient(135deg, #2E4A1E, #4A7830); }
+    .gal-2 { background: linear-gradient(135deg, #5C3D1E, #8B5E3C); }
+    .gal-3 { background: linear-gradient(135deg, #1A3A2A, #2E6640); }
+    .gal-4 { background: linear-gradient(135deg, #7A4A1A, #B07840); }
+    .gal-5 { background: linear-gradient(135deg, #2A2A1E, #4A4830); }
+    .gal-label { position: absolute; bottom: 12px; left: 12px; color: rgba(255,255,255,0.85); font-size: 12px; font-family: 'Lora', serif; }
+    .galeria-cta { margin-top: 24px; text-align: center; }
+    .btn-galeria { background: transparent; border: 1px solid rgba(245,240,232,0.4); color: var(--crema); padding: 11px 28px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-family: 'Lora', serif; border-radius: 2px; cursor: pointer; }
+
+    /* CONTACTO */
+    .section-contacto { padding: 72px 40px; background: var(--crema-dark); display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contacto-desc { font-size: 15px; color: var(--texto-suave); line-height: 1.75; margin-top: 14px; margin-bottom: 32px; }
+    .contacto-items { display: flex; flex-direction: column; gap: 16px; }
+    .contacto-item { display: flex; align-items: flex-start; gap: 14px; }
+    .contacto-icon { width: 36px; height: 36px; background: var(--musgo); border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--crema); font-size: 16px; }
+    .contacto-item-text strong { display: block; font-size: 13px; color: var(--tierra); font-weight: 500; font-family: 'Playfair Display', serif; margin-bottom: 2px; }
+    .contacto-item-text span { font-size: 13px; color: var(--texto-suave); }
+    .mapa-placeholder { background: linear-gradient(135deg, #2E4A1E, #4A7830); border-radius: 4px; height: 200px; display: flex; align-items: center; justify-content: center; margin-top: 28px; }
+    .mapa-pin { text-align: center; }
+    .mapa-pin span { font-size: 13px; color: rgba(255,255,255,0.8); font-family: 'Lora', serif; display: block; margin-top: 8px; }
+    .contacto-form { background: #fff; border-radius: 4px; padding: 32px; border: 1px solid rgba(196,152,90,0.2); }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--tierra); margin-bottom: 6px; font-weight: 600; }
+    .form-subtitle { font-size: 13px; color: var(--texto-suave); margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .form-group label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--texto-suave); font-family: 'Lora', serif; }
+    .form-group input, .form-group select, .form-group textarea { background: var(--crema); border: 1px solid var(--crema-dark); border-radius: 2px; padding: 10px 12px; font-size: 13px; font-family: 'Lora', serif; color: var(--texto); outline: none; width: 100%; }
+    .form-group textarea { resize: none; height: 72px; }
+    .btn-form { background: var(--tierra); color: var(--crema); border: none; padding: 13px 28px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-family: 'Lora', serif; border-radius: 2px; cursor: pointer; width: 100%; margin-top: 4px; }
+
+    /* FOOTER */
+    footer { background: var(--texto); padding: 40px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+    .footer-brand p { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--crema); font-weight: 600; margin-bottom: 6px; }
+    .footer-brand p span { color: var(--madera-light); font-style: italic; }
+    .footer-brand small { font-size: 12px; color: rgba(245,240,232,0.45); line-height: 1.65; display: block; max-width: 240px; }
+    .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--madera-light); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { font-size: 13px; color: rgba(245,240,232,0.55); margin-bottom: 8px; }
+    .footer-bottom { background: rgba(0,0,0,0.3); padding: 14px 40px; display: flex; justify-content: space-between; }
+    .footer-bottom span { font-size: 11px; color: rgba(245,240,232,0.3); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Experiencia <span>Miraflores</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Experiencias</a></li>
+    <li><a href="#">Galería</a></li>
+    <li><a href="#">Nosotros</a></li>
+    <li><a href="#" class="nav-cta">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Caicedonia, Valle del Cauca</div>
+    <h1 class="hero-title">Tierra viva,<br><em>alma cafetera</em></h1>
+    <p class="hero-subtitle">Agroturismo · Naturaleza · Sabor</p>
+    <p class="hero-desc">Descubre la esencia del campo colombiano entre cafetales, montañas y tradición. Una experiencia que conecta el cuerpo y el espíritu con la tierra.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Explorar experiencias</button>
+      <button class="btn-outline">Ver galería</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">12+</span><span class="stat-label">Actividades</span></div>
+      <div><span class="stat-num">500 ha</span><span class="stat-label">De naturaleza</span></div>
+      <div><span class="stat-num">3 noches</span><span class="stat-label">Estancia mín.</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-cards-stack">
+      <div class="hero-card">
+        <div class="hero-card-icon">☕</div>
+        <div class="hero-card-text"><strong>Ruta del café</strong><span>Desde la siembra hasta la taza</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🌿</div>
+        <div class="hero-card-text"><strong>Senderos ecológicos</strong><span>Bosques nativos y cascadas</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🦜</div>
+        <div class="hero-card-text"><strong>Avistamiento de aves</strong><span>+80 especies registradas</span></div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🍲</div>
+        <div class="hero-card-text"><strong>Gastronomía local</strong><span>Cocina campesina auténtica</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section class="section-experiencias">
+  <div class="section-header">
+    <div class="section-tag">Lo que ofrecemos</div>
+    <h2 class="section-title">Vive la <em>experiencia</em><br>completa</h2>
+    <p class="section-desc">Cada actividad está diseñada para reconectar con la naturaleza, la cultura cafetera y el sabor genuino del Valle del Cauca.</p>
+  </div>
+  <div class="experiencias-grid">
+    <div class="exp-card">
+      <div class="exp-card-img cafe"><span>☕</span><span class="exp-img-label">Café</span></div>
+      <div class="exp-card-body">
+        <h3 class="exp-card-title">Ruta del Café</h3>
+        <p class="exp-card-desc">Recorre el proceso completo del café, desde la recolección del grano hasta disfrutar una taza en el cafetal.</p>
+        <div class="exp-card-footer">
+          <span class="exp-duracion">⏱ 3–4 horas</span>
+          <a href="#" class="exp-link">Ver más →</a>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-img naturaleza"><span>🌿</span><span class="exp-img-label">Naturaleza</span></div>
+      <div class="exp-card-body">
+        <h3 class="exp-card-title">Senderos Ecológicos</h3>
+        <p class="exp-card-desc">Camina entre bosques de niebla, quebradas cristalinas y miradores con vistas panorámicas del Valle.</p>
+        <div class="exp-card-footer">
+          <span class="exp-duracion">⏱ 2–5 horas</span>
+          <a href="#" class="exp-link">Ver más →</a>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-card-img gastronomia"><span>🍲</span><span class="exp-img-label">Gastronomía</span></div>
+      <div class="exp-card-body">
+        <h3 class="exp-card-title">Cocina Campesina</h3>
+        <p class="exp-card-desc">Aprende recetas tradicionales de la región con ingredientes del huerto propio y manos locales.</p>
+        <div class="exp-card-footer">
+          <span class="exp-duracion">⏱ 2 horas</span>
+          <a href="#" class="exp-link">Ver más →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section-galeria">
+  <div class="section-header">
+    <div class="section-tag">Imágenes</div>
+    <h2 class="section-title">La finca en <em>fotos</em></h2>
+  </div>
+  <div class="galeria-grid">
+    <div class="gal-item gal-1"><span>🌄</span><span class="gal-label">Vista del Valle</span></div>
+    <div class="gal-item gal-2"><span>☕</span><span class="gal-label">Cafetales</span></div>
+    <div class="gal-item gal-3"><span>🦜</span><span class="gal-label">Aves del bosque</span></div>
+    <div class="gal-item gal-4"><span>🍽️</span><span class="gal-label">Gastronomía local</span></div>
+    <div class="gal-item gal-5"><span>🌿</span><span class="gal-label">Senderos</span></div>
+  </div>
+  <div class="galeria-cta">
+    <button class="btn-galeria">Ver galería completa</button>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section-contacto">
+  <div class="contacto-info">
+    <div class="section-tag">Contáctanos</div>
+    <h2 class="section-title">Planea tu <em>visita</em></h2>
+    <p class="contacto-desc">Estamos en Caicedonia, corazón del Eje Cafetero. Escríbenos para personalizar tu estadía y conocer disponibilidad.</p>
+    <div class="contacto-items">
+      <div class="contacto-item">
+        <div class="contacto-icon">📍</div>
+        <div class="contacto-item-text"><strong>Ubicación</strong><span>Caicedonia, Valle del Cauca, Colombia</span></div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon">📱</div>
+        <div class="contacto-item-text"><strong>WhatsApp</strong><span>+57 300 000 0000</span></div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon">✉️</div>
+        <div class="contacto-item-text"><strong>Correo</strong><span>hola@experienciamiraflores.com</span></div>
+      </div>
+      <div class="contacto-item">
+        <div class="contacto-icon">🕐</div>
+        <div class="contacto-item-text"><strong>Atención</strong><span>Lunes a sábado · 7:00 am – 6:00 pm</span></div>
+      </div>
+    </div>
+    <div class="mapa-placeholder">
+      <div class="mapa-pin">
+        <span style="font-size:32px; display:block;">📍</span>
+        <span>Caicedonia, Valle del Cauca</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="contacto-form">
+      <p class="form-title">Solicita información</p>
+      <p class="form-subtitle">Te respondemos en menos de 24 horas</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Teléfono</label><input type="text" placeholder="+57 300..."></div>
+      </div>
+      <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="tu@correo.com"></div>
+      <div class="form-group">
+        <label>Tipo de visita</label>
+        <select>
+          <option>Selecciona una opción</option>
+          <option>Escapada de fin de semana</option>
+          <option>Turismo familiar</option>
+          <option>Grupos y eventos</option>
+          <option>Luna de miel</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea placeholder="Cuéntanos tus intereses o preguntas..."></textarea></div>
+      <button class="btn-form">Enviar solicitud</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <p>Experiencia <span>Miraflores</span></p>
+    <small>Agroturismo, naturaleza y sabor en el corazón del Eje Cafetero colombiano. Una experiencia que transforma.</small>
+  </div>
+  <div class="footer-col">
+    <h4>Explorar</h4>
+    <ul>
+      <li>Nuestras experiencias</li>
+      <li>Alojamiento</li>
+      <li>Gastronomía</li>
+      <li>Eventos especiales</li>
+      <li>Nosotros</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Información</h4>
+    <ul>
+      <li>Cómo llegar</li>
+      <li>Tarifas y paquetes</li>
+      <li>Política de reservas</li>
+      <li>Sostenibilidad</li>
+      <li>Contacto</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Experiencia Miraflores · Caicedonia, Colombia</span>
+  <span>Diseño web · Prototipo</span>
+</div>
+
+</body>
+</html>
